@@ -54,12 +54,12 @@ wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-s
 Native ARM64/AArch64 version:
 ```shell
 wget https://raw.githubusercontent.com/atom7xyz/sharex-spring/refs/heads/master/docker/arm64-native/docker-compose.yml && \
-wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-0.0.9-arm64
+wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-arm64
 ```
 Native AMD64/x86_64 version:
 ```shell
 wget https://raw.githubusercontent.com/atom7xyz/sharex-spring/refs/heads/master/docker/amd64-native/docker-compose.yml && \
-wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-0.0.9-amd64
+wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-amd64
 ```
 
 ### 3. Start the Instance:
