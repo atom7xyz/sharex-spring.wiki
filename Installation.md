@@ -49,17 +49,17 @@ Use the table below to download the correct version for your system:
 JAR version:
 ```shell
 wget https://raw.githubusercontent.com/atom7xyz/sharex-spring/refs/heads/master/docker/jar-default/docker-compose.yml && \
-wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-default.jar
+wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-VERSION-default.jar
 ```
 Native ARM64/AArch64 version:
 ```shell
 wget https://raw.githubusercontent.com/atom7xyz/sharex-spring/refs/heads/master/docker/arm64-native/docker-compose.yml && \
-wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-arm64
+wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-VERSION-arm64
 ```
 Native AMD64/x86_64 version:
 ```shell
 wget https://raw.githubusercontent.com/atom7xyz/sharex-spring/refs/heads/master/docker/amd64-native/docker-compose.yml && \
-wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-amd64
+wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-VERSION-amd64
 ```
 
 ### 3. Start the Instance:
