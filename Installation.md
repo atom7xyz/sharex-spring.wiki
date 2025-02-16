@@ -1,128 +1,165 @@
+## Index
+- [Introduction](#Introduction)
+- [Docker Compose](#Docker_Compose)
+- Configuration Guide
+- Troubleshooting
+- FAQs
+- Updating & Maintenance
+
 ## Introduction
 
 The application is compiled in three different variants to ensure compatibility and performance across various systems:
 
 - **JAR version**:
   - A platform-independent version that works on almost every system with Java installed.
-  - Consumes approximately **~200MB of RAM** during runtime.
+  - Consumes approximately `~200MB` of RAM during runtime.
 
 - **Native ARM64/AArch64 version**:
   - Designed for 64-bit ARM architectures (e.g. Raspberry Pi and ARM servers).
   - Offers significantly improved performance and efficiency compared to the JAR version.
-  - Larger executable size but optimized for lower memory usage (**~??MB**).
+  - Larger executable size but optimized for lower memory usage (`~??MB`).
 
 - **Native AMD64/x86_64 version**:
   - Designed for 64-bit Intel/AMD architectures.
   - Offers significantly improved performance and efficiency compared to the JAR version.
-  - Larger executable size but optimized for lower memory usage (**~??MB**).
+  - Larger executable size but optimized for lower memory usage (`~??MB`).
 
 ### SECURITY NOTICE
 
 It is **strongly recommended** to run the software behind a reverse proxy, such as [nginx](https://nginx.org/en/) since
-the application lacks built-in HTTPS support. \
-Additionally, note that port `9007` will be **exposed to the internet** by default when running the application.
+the application lacks built-in HTTPS support. Additionally, port `9007` will be **exposed to the internet** by default when running the application.
 
-You can follow the [guide](https://github.com/atom7xyz/sharex-spring/wiki/Secure) to secure your instance.
+After installation, follow the [guide](https://github.com/atom7xyz/sharex-spring/wiki/Secure) to secure your instance.
 
 ---
 
 ## Docker Compose
 
-### JAR version
+### 1. Setup directory
 
-1. **Ensure that you have Docker and Docker Compose installed on your system.**
-2. **Download the docker-compose and the application file:**
+```shell
+mkdir -p ~/tools/sharex-spring && \
+cd ~/tools/sharex-spring
+```
 
-   ```shell
-   wget https://raw.githubusercontent.com/atom7xyz/sharex-spring/refs/heads/master/docker/jar-default/docker-compose.yml && \
-   wget https://github.com/atom7xyz/sharex-spring/releases/download/0.0.9/sharex-spring-0.0.9-default.jar
-   ```
+> **Note:** You **can** choose a different directory from `~/tools/sharex-spring/`.
 
-3. **Move the application JAR file to a convenient directory:**
+### 2. Download the contents
 
-   ```shell
-   mkdir -p ~/tools/sharex-spring && \
-   mv ./sharex-spring-0.0.9-default.jar ~/tools/sharex-spring/ && \
-   mv ./docker-compose.yml ~/tools/sharex-spring/ && \
-   cd ~/tools/sharex-spring/
-   ```
+Use the table below to download the correct version for your system:
 
-   > **Note:** You **can** have a different directory from `~/tools/sharex-spring/`.
+JAR version:
+```shell
+wget https://raw.githubusercontent.com/atom7xyz/sharex-spring/refs/heads/master/docker/jar-default/docker-compose.yml && \
+wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-default.jar
+```
+Native ARM64/AArch64 version:
+```shell
+wget https://raw.githubusercontent.com/atom7xyz/sharex-spring/refs/heads/master/docker/arm64-native/docker-compose.yml && \
+wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-0.0.9-arm64
+```
+Native AMD64/x86_64 version:
+```shell
+wget https://raw.githubusercontent.com/atom7xyz/sharex-spring/refs/heads/master/docker/amd64-native/docker-compose.yml && \
+wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-0.0.9-amd64
+```
 
-4. **Start your instance in the background:**
+### 3. Start the Instance:
 
-   ```shell
-   docker compose up sharex-spring -d
-   ```
+```sh
+docker compose up sharex-spring -d
+```
 
-   > **Note:** To refresh the configuration append `--force-recreate` to this command.
+> **Note:** To refresh the configuration, append `--force-recreate` to this command.
 
-For configuration, check out the [documentation]().
-<br>
-<br>
+For configuration details, check the [documentation]().
 
-### Native AMD64/x86_64 version
+---
 
-1. **Ensure that you have Docker and Docker Compose installed on your system.**
-2. **Download the docker-compose and the application file:**
+## Configuration Guide
 
-   ```shell
-   wget https://raw.githubusercontent.com/atom7xyz/sharex-spring/refs/heads/master/docker/arm64-native/docker-compose.yml && \
-   wget https://github.com/atom7xyz/sharex-spring/releases/download/0.0.9/sharex-spring-0.0.9-arm64
-   ```
+### Edit Docker Compose Environment Variables
 
-3. **Move the application JAR file to a convenient directory:**
+Modify the `docker-compose.yml` file to change configuration settings. Example:
 
-   ```shell
-   mkdir -p ~/tools/sharex-spring && \
-   mv ./sharex-spring-0.0.9-amd64 ~/tools/sharex-spring/ && \
-   mv ./docker-compose.yml ~/tools/sharex-spring/ && \
-   cd ~/tools/sharex-spring/
-   ```
+```yaml
+version: '3'
+services:
+  sharex-spring:
+    image: atom7xyz/sharex-spring:latest
+    ports:
+      - "9007:9007"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - UPLOAD_DIRECTORY=/data/uploads
+```
 
-   > **Note:** You **can** have a different directory from `~/tools/sharex-spring/`.
+Restart the container to apply changes:
 
-4. **Start your instance in the background:**
+```sh
+docker compose down && docker compose up -d
+```
 
-   ```shell
-   docker compose up sharex-spring -d
-   ```
+---
 
-   > **Note:** To refresh the configuration append `--force-recreate` to this command.
+## Troubleshooting
 
-For configuration, check out the [documentation]().
-<br>
-<br>
+### Common Issues
 
-### Native ARM64/AArch64 version
+#### **Docker Command Not Found**
 
-1. **Ensure that you have Docker and Docker Compose installed on your system.**
-2. **Download the docker-compose and the application file:**
+```sh
+curl -fsSL https://get.docker.com | sh
+```
 
-   ```shell
-   wget https://raw.githubusercontent.com/atom7xyz/sharex-spring/refs/heads/master/docker/amd64-native/docker-compose.yml && \
-   wget https://github.com/atom7xyz/sharex-spring/releases/download/0.0.9/sharex-spring-0.0.9-amd64
-   ```
+#### **Port 9007 Already in Use**
 
-3. **Move the application JAR file to a convenient directory:**
+Modify `docker-compose.yml`:
 
-   ```shell
-   mkdir -p ~/tools/sharex-spring && \
-   mv ./sharex-spring-0.0.9-amd64 ~/tools/sharex-spring/ && \
-   mv ./docker-compose.yml ~/tools/sharex-spring/ && \
-   cd ~/tools/sharex-spring/
-   ```
+```yaml
+ports:
+  - "8080:9007"
+```
 
-   > **Note:** You **can** have a different directory from `~/tools/sharex-spring/`.
+Restart Docker:
 
-4. **Start your instance in the background:**
+```sh
+docker compose down && docker compose up -d
+```
 
-   ```shell
-   docker compose up sharex-spring -d
-   ```
+#### **Check Logs**
 
-   > **Note:** To refresh the configuration append `--force-recreate` to this command.
+```sh
+docker logs sharex-spring -f
+```
 
-For configuration, check out the [documentation]().
-<br>
-<br>
+---
+
+## Updating & Maintenance
+
+### Update Workflow
+
+```sh
+docker compose down && \
+wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-NEWVERSION && \
+mv sharex-spring-NEWVERSION ~/tools/sharex-spring/ && \
+docker compose up -d --force-recreate
+```
+
+---
+
+## FAQs
+
+### Does this support HTTPS out of the box?
+No, use a reverse proxy such as `nginx` or `Caddy`.
+
+### Can I run this on Windows?
+Yes, using WSL2 with Docker.
+
+### How do I check the running container logs?
+Use:
+
+```sh
+docker logs sharex-spring -f
+```
+
