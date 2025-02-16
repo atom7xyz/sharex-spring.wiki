@@ -74,6 +74,25 @@ For configuration details, check the [documentation]().
 
 ---
 
+## Updating & Maintenance
+
+### Update Workflow
+
+```sh
+docker compose down && \
+wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-NEWVERSION-APPTYPE && \
+mv sharex-spring-NEWVERSION-APPTYPE ~/tools/sharex-spring/ && \
+docker compose up -d --force-recreate
+```
+
+### Check Logs
+
+```sh
+docker logs sharex-spring -f
+```
+
+---
+
 ## Troubleshooting
 
 ### Common Issues
@@ -98,23 +117,4 @@ ports:
 
 ```sh
 docker compose down && docker compose up -d --force-recreate
-```
-
----
-
-## Updating & Maintenance
-
-### Update Workflow
-
-```sh
-docker compose down && \
-wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-NEWVERSION-APPTYPE && \
-mv sharex-spring-NEWVERSION-APPTYPE ~/tools/sharex-spring/ && \
-docker compose up -d --force-recreate
-```
-
-### Check Logs
-
-```sh
-docker logs sharex-spring -f
 ```
