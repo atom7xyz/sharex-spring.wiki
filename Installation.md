@@ -1,10 +1,8 @@
 ## Index
-- [Introduction](#Introduction)
-- [Docker Compose](#Docker_Compose)
-- Configuration Guide
-- Troubleshooting
-- FAQs
-- Updating & Maintenance
+- [Introduction](#introduction)
+- [Docker Compose](#docker-compose)
+- [Updating & Maintenance](#updating--maintenance)
+- [Troubleshooting](#troubleshooting)
 
 ## Introduction
 
@@ -76,61 +74,30 @@ For configuration details, check the [documentation]().
 
 ---
 
-## Configuration Guide
-
-### Edit Docker Compose Environment Variables
-
-Modify the `docker-compose.yml` file to change configuration settings. Example:
-
-```yaml
-version: '3'
-services:
-  sharex-spring:
-    image: atom7xyz/sharex-spring:latest
-    ports:
-      - "9007:9007"
-    environment:
-      - SPRING_PROFILES_ACTIVE=prod
-      - UPLOAD_DIRECTORY=/data/uploads
-```
-
-Restart the container to apply changes:
-
-```sh
-docker compose down && docker compose up -d
-```
-
----
-
 ## Troubleshooting
 
 ### Common Issues
 
-#### **Docker Command Not Found**
+#### `docker: command not found`
 
+1. Install docker:
 ```sh
 curl -fsSL https://get.docker.com | sh
 ```
 
-#### **Port 9007 Already in Use**
+#### `Address already in use`
 
-Modify `docker-compose.yml`:
+1. Modify `docker-compose.yml`:
 
 ```yaml
 ports:
-  - "8080:9007"
+  - "8080:9007" # modify the left side of the ":"
 ```
 
-Restart Docker:
+2. Restart Docker:
 
 ```sh
-docker compose down && docker compose up -d
-```
-
-#### **Check Logs**
-
-```sh
-docker logs sharex-spring -f
+docker compose down && docker compose up -d --force-recreate
 ```
 
 ---
@@ -141,25 +108,13 @@ docker logs sharex-spring -f
 
 ```sh
 docker compose down && \
-wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-NEWVERSION && \
-mv sharex-spring-NEWVERSION ~/tools/sharex-spring/ && \
+wget https://github.com/atom7xyz/sharex-spring/releases/latest/download/sharex-spring-NEWVERSION-APPTYPE && \
+mv sharex-spring-NEWVERSION-APPTYPE ~/tools/sharex-spring/ && \
 docker compose up -d --force-recreate
 ```
 
----
-
-## FAQs
-
-### Does this support HTTPS out of the box?
-No, use a reverse proxy such as `nginx` or `Caddy`.
-
-### Can I run this on Windows?
-Yes, using WSL2 with Docker.
-
-### How do I check the running container logs?
-Use:
+### Check Logs
 
 ```sh
 docker logs sharex-spring -f
 ```
-
