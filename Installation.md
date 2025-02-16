@@ -10,17 +10,17 @@ The application is compiled in three different variants to ensure compatibility 
 
 - **JAR version**:
   - A platform-independent version that works on almost every system with Java installed.
-  - Consumes approximately `~200MB` of RAM during runtime.
+  - Consumes approximately `~250MB` of memory during runtime.
 
 - **Native ARM64/AArch64 version**:
   - Designed for 64-bit ARM architectures (e.g. Raspberry Pi and ARM servers).
   - Offers significantly improved performance and efficiency compared to the JAR version.
-  - Larger executable size but optimized for lower memory usage (`~??MB`).
+  - Larger executable size but optimized for lower memory usage (`~75MB`).
 
 - **Native AMD64/x86_64 version**:
   - Designed for 64-bit Intel/AMD architectures.
   - Offers significantly improved performance and efficiency compared to the JAR version.
-  - Larger executable size but optimized for lower memory usage (`~??MB`).
+  - Larger executable size but optimized for lower memory usage (`~75MB`).
 
 ### SECURITY NOTICE
 
