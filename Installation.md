@@ -6,11 +6,7 @@
 
 ## Introduction
 
-The application is compiled in three different variants to ensure compatibility and performance across various systems:
-
-- **JAR version**:
-  - A platform-independent version that works on almost every system with Java installed.
-  - Consumes approximately `~250MB` of memory during runtime.
+TODO
 
 ---
 
